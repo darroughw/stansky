@@ -98,6 +98,28 @@ The PostHog funnel to build is **`$pageview` → `$pageview` on `/contact/` → 
 
 Every estimate request also carries a **`lead_source`** field, such as `facebook / paid, campaign: kitchens-fall, ad: video1, landed on /services/`, so Jack can see in the email which ad or site sent it. Tag every ad link with `utm_source`, `utm_medium=paid`, `utm_campaign` and `utm_content`.
 
+## Estimate request emails
+
+The estimate form on `/contact/` is a Netlify Form. Every request is stored under Netlify → Forms → estimate, spam included.
+
+`web/netlify/functions/submission-created.mjs` runs after each request that passes Netlify's spam filter and sends two emails through [Resend](https://resend.com) from `estimates@stanskyconstruction.com`:
+
+1. **To Jack:** name, phone, what they need done, which ad or site sent them, and their photos attached. Replying goes straight to the visitor when they left an email. If Resend can't fetch the photos, the email goes out without them and says so.
+2. **To the visitor** (only if they left an email): a short confirmation with Jack's phone number.
+
+The inbox and phone come from **Business info** in Sanity.
+
+Netlify environment variables:
+
+| Variable | |
+|---|---|
+| `RESEND_API_KEY` | Required. A Resend API key with sending access for stanskyconstruction.com. |
+| `NOTIFY_EMAIL` | Optional. Send requests somewhere other than the Business info email. |
+| `FROM_EMAIL` | Optional. Default `Stansky Construction <estimates@stanskyconstruction.com>`. |
+| `SEND_CONFIRMATION` | Optional. `false` turns off the visitor's confirmation. |
+
+Resend only sends from a domain it has verified: add stanskyconstruction.com in Resend and put its DNS records in GoDaddy (the domain's DNS host). Function logs are under Netlify → Logs → Functions.
+
 ## Decisions worth knowing
 
 - **No invented facts.** Prices, timelines, license details and reviews come from Jack. Anything missing is hidden on the site, listed as a warning at build time, or marked as a placeholder.
@@ -112,7 +134,8 @@ Every estimate request also carries a **`lead_source`** field, such as `facebook
 - [ ] Business info filled in: phone, email, license number, insurance, profile links
 - [ ] FAQ answers confirmed and placeholders turned off
 - [ ] A neighborhood or town on each project
-- [ ] Netlify: **Enable form detection**, redeploy, send a test request, set up email notifications for the `estimate` form
+- [ ] Netlify: **Enable form detection**, redeploy, send a test request
+- [ ] Resend: stanskyconstruction.com verified (DNS records in GoDaddy), `RESEND_API_KEY` set in Netlify, a test request arrives in Jack's inbox
 - [ ] Jack invited to Sanity as an Editor
 - [ ] Domain added in Netlify and DNS updated at GoDaddy
 - [ ] `SITE_LIVE=true` set in Netlify, then redeploy

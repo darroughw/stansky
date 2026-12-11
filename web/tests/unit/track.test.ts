@@ -10,8 +10,7 @@ const FORM = `
     <input type="hidden" name="lead_source" value="" />
     <input name="name" value="Pat" />
     <input name="email" value="pat@example.com" />
-    <input name="town" value="Clemmons" />
-    <select name="project"><option selected>Kitchens</option></select>
+    <input name="phone" value="336-555-0100" />
     <textarea name="message">New counters</textarea>
   </form>`;
 
@@ -135,8 +134,8 @@ describe('estimate funnel events', () => {
 
     visit('/contact/thanks/');
     await loadTracker();
-    expect(trackers.posthog).toHaveBeenCalledWith('estimate_submitted', { project: 'Kitchens', town: 'Clemmons', photos: 0 });
-    expect(trackers.fbq).toHaveBeenCalledWith('track', 'Lead', { content_name: 'Kitchens' });
+    expect(trackers.posthog).toHaveBeenCalledWith('estimate_submitted', { photos: 0 });
+    expect(trackers.fbq).toHaveBeenCalledWith('track', 'Lead');
     expect(trackers.ndp).toHaveBeenCalledWith('track', 'LEAD');
     expect(trackers.gtag).toHaveBeenCalledWith('event', 'conversion', { send_to: 'AW-999/leadlbl' });
   });
