@@ -1,0 +1,72 @@
+---
+// Every review, newest first. The homepage shows a few and links here, so Jack can add as
+// many as he likes without the homepage growing. Plain HTML, no carousel or "load more":
+// every review is reachable by keyboard, screen reader and search without any script.
+import { getCollection } from 'astro:content';
+import { byNewest } from '../content.config';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ReviewNote from '../components/ReviewNote.astro';
+import EstimateCta from '../components/EstimateCta.astro';
+import { business, listJoin } from '../data/business';
+import { breadcrumbSchema } from '../lib/schema';
+
+const reviews = (await getCollection('reviews')).sort(byNewest);
+const NAMES = { google: 'Google', angi: 'Angi', homeadvisor: 'HomeAdvisor' } as const;
+const posted = [...new Set(reviews.map((r) => r.data.source))].flatMap((s) => (s === 'direct' ? [] : [NAMES[s]]));
+const site = Astro.site!.href.replace(/\/$/, '');
+---
+
+<Base
+  title="Client Reviews | Stansky Construction, Winston-Salem"
+  description={`What Winston-Salem area homeowners say about working with ${business.owner} and Stansky Construction.`}
+  schema={[
+    breadcrumbSchema([
+      { name: 'Home', url: `${site}/` },
+      { name: 'Reviews', url: `${site}/reviews/` },
+    ]),
+  ]}
+  noindex={reviews.length === 0}
+>
+  <div class="wrap section">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Reviews', href: '/reviews/' }]} />
+    <h1>What our clients say</h1>
+    <p class="intro">
+      {reviews.length} {reviews.length === 1 ? 'review' : 'reviews'} from homeowners{posted.length > 0 && <>, copied word for word from {listJoin(posted)}</>}.
+      {business.social.google && <> Worked with Jack? <a href={business.social.google} rel="noopener">Leave a review on Google</a>.</>}
+    </p>
+
+    {reviews.length === 0 && <p>Reviews are on the way.</p>}
+
+    <ul class="notes" role="list">
+      {
+        reviews.map((r, i) => (
+          <li>
+            <ReviewNote review={r} alt={i % 2 === 1} details />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <EstimateCta review={false} />
+</Base>
+
+<style>
+  h1 {
+    font-size: var(--step-3);
+  }
+  .intro {
+    font-size: var(--step-1);
+    color: var(--ink-soft);
+  }
+  .notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    align-items: start;
+    gap: var(--space-xl) var(--space-l);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-xl) 0 0;
+    max-width: none;
+  }
+</style>

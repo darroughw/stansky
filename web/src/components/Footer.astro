@@ -6,6 +6,7 @@ import truck from '../assets/brand/truck.svg';
 
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 const hasFaqs = (await getCollection('faqs')).length > 0;
+const hasReviews = (await getCollection('reviews')).length > 0;
 const year = new Date().getFullYear();
 const profiles = [
   { label: 'Instagram', href: business.social.instagram },
@@ -34,6 +35,7 @@ const profiles = [
         {business.email && <li><a href={`mailto:${business.email}`}>{business.email}</a></li>}
         <li><a href="/contact/">Request an estimate</a></li>
         {hasFaqs && <li><a href="/faq/">Questions &amp; answers</a></li>}
+        {hasReviews && <li><a href="/reviews/">Client reviews</a></li>}
       </ul>
       {business.hours && <p>{business.hours}</p>}
     </div>

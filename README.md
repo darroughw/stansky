@@ -17,7 +17,7 @@ Sign in at **stansky.sanity.studio**. Everything on the site that changes lives 
 
 - **Projects:** add a job with a few photos and a short story. Turn on "Show on the home page" for the best ones.
 - **Questions & answers:** replace anything in [brackets] with your real answer, turn off "Placeholder answer", and publish.
-- **Reviews:** copy reviews word for word from Google, Angi or HomeAdvisor.
+- **Reviews:** copy reviews word for word from Google, Angi or HomeAdvisor. Add as many as you like: the home page shows the newest 4 and links to a Reviews page with all of them.
 - **Business info:** phone, email, towns, license and profile links. This shows on every page and is what Google reads.
 
 Nothing goes live until you click **Publish**. After that the site rebuilds itself and the change is up in a minute or two. Every edit has a history, so anything can be undone.

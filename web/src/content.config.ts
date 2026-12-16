@@ -118,3 +118,7 @@ const reviews = defineCollection({
 });
 
 export const collections = { services, projects, faqs, reviews };
+
+/** Reviews newest first (undated ones last). The content store doesn't keep the query's order. */
+export const byNewest = (a: { data: { date?: Date } }, b: { data: { date?: Date } }) =>
+  (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0);

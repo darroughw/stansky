@@ -1,26 +1,25 @@
 ---
 import { getCollection } from 'astro:content';
+import { byNewest } from '../content.config';
 import { Picture, Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import EstimateCta from '../components/EstimateCta.astro';
 import FaqList from '../components/FaqList.astro';
+import ReviewNote from '../components/ReviewNote.astro';
 import { business, telHref } from '../data/business';
 import { capsHtml } from '../lib/caps';
 import { websiteSchema } from '../lib/schema';
 import heroPhoto from '../assets/projects/jack-with-truck.jpg';
 import truck from '../assets/brand/truck.svg';
 
-// Homepage-only handwriting face for the review signatures. Scoped to this page via
-// Vite's per-page CSS so the rest of the site keeps the one-family Archivo system
-// described in global.css.
-import '@fontsource-variable/caveat';
-
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featured = projects.filter((p) => p.data.featured && !p.data.before).slice(0, 3);
 const beforeAfter = projects.find((p) => p.data.before);
-const reviews = await getCollection('reviews');
+const reviews = (await getCollection('reviews')).sort(byNewest);
+// The newest few here; all of them on /reviews/, like projects and /portfolio/.
+const homeReviews = reviews.slice(0, 4);
 const generalFaqs = (await getCollection('faqs', (f) => !f.data.service)).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
 
 // TODO(Jack): confirm the hero and "About" claims (he does the estimate himself and works on site).
@@ -182,16 +181,11 @@ const generalFaqs = (await getCollection('faqs', (f) => !f.data.service)).sort((
         <div class="wrap">
           <h2 id="reviews-heading" class="reviews-wood__heading">What our clients say</h2>
           <div class="grid reviews-wood__grid">
-            {reviews.map((r, i) => (
-              <figure class={`review-note ${i % 2 === 1 ? 'review-note--alt' : ''}`}>
-                <span class="review-note__tape" aria-hidden="true" />
-                <blockquote>
-                  <p>{r.data.text}</p>
-                </blockquote>
-                <figcaption class="review-note__sign">{r.data.author}</figcaption>
-              </figure>
-            ))}
+            {homeReviews.map((r, i) => <ReviewNote review={r} alt={i % 2 === 1} />)}
           </div>
+          <p class="more reviews-wood__more">
+            <a href="/reviews/">See all {reviews.length} reviews</a>
+          </p>
         </div>
       </section>
     )
@@ -462,7 +456,6 @@ const generalFaqs = (await getCollection('faqs', (f) => !f.data.service)).sort((
     margin-top: var(--space-m);
   }
   .reviews-wood {
-    --font-script: 'Caveat Variable', 'Caveat', cursive;
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2000' height='2000'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.009 0.45' numOctaves='2' seed='6' result='t'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 0.16  0 0 0 0 0.11  0 0 0 0 0.06  0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='2000' height='2000' filter='url(%23n)'/%3E%3C/svg%3E");
     position: relative;
     background: var(--paper-deep);
@@ -489,35 +482,9 @@ const generalFaqs = (await getCollection('faqs', (f) => !f.data.service)).sort((
     margin-inline: auto;
     gap: var(--space-l) var(--space-xl);
   }
-  .review-note {
-    position: relative;
-    margin: 0;
-    padding: var(--space-m) var(--space-m) var(--space-s);
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    transform: rotate(-0.8deg);
-    box-shadow: 5px 6px 0 rgba(23, 26, 22, 0.07);
-  }
-  .review-note--alt {
-    transform: rotate(0.9deg);
-  }
-  .review-note__tape {
-    position: absolute;
-    width: 4.5rem;
-    height: 1.5rem;
-    background: rgba(91, 58, 30, 0.18);
-    top: -0.75rem;
-    left: 50%;
-    transform: translateX(-50%) rotate(-2deg);
-  }
-  .review-note blockquote {
-    margin: 0 0 var(--space-s);
-  }
-  .review-note__sign {
-    font-family: var(--font-script);
-    font-size: var(--step-1);
-    font-weight: 600;
-    color: var(--cab);
+  .reviews-wood__more {
+    text-align: center;
+    margin-top: var(--space-l);
   }
 
   .about__inner {

@@ -1,0 +1,95 @@
+---
+// One client review as a taped-up note, signed in handwriting. Used on the homepage and
+// the reviews page. `details` adds the stars, where it was posted and when.
+import type { CollectionEntry } from 'astro:content';
+
+// Handwriting face for the signatures only; the rest of the site keeps the one-family
+// Archivo system described in global.css.
+import '@fontsource-variable/caveat';
+
+interface Props {
+  review: CollectionEntry<'reviews'>;
+  /** Tilt the other way, so a row of notes doesn't look stamped out. */
+  alt?: boolean;
+  details?: boolean;
+}
+const { review, alt = false, details = false } = Astro.props;
+const { text, author, rating, source, date } = review.data;
+
+const SOURCES = { google: 'Google', angi: 'Angi', homeadvisor: 'HomeAdvisor', direct: '' } as const;
+const where = SOURCES[source];
+const when = date?.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<figure class:list={['note', { 'note--alt': alt }]}>
+  <span class="note__tape" aria-hidden="true"></span>
+  <blockquote>
+    <p>{text}</p>
+  </blockquote>
+  <figcaption>
+    <span class="note__sign">{author}</span>
+    {
+      details && (rating || where || when) && (
+        <span class="note__meta">
+          {rating && (
+            <>
+              <span aria-hidden="true">{'★'.repeat(rating)}</span>
+              <span class="visually-hidden">{rating} out of 5 stars, </span>
+            </>
+          )}
+          {[where && `on ${where}`, when].filter(Boolean).join(', ')}
+        </span>
+      )
+    }
+  </figcaption>
+</figure>
+
+<style>
+  .note {
+    --font-script: 'Caveat Variable', 'Caveat', cursive;
+    position: relative;
+    margin: 0;
+    padding: var(--space-m) var(--space-m) var(--space-s);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    transform: rotate(-0.8deg);
+    box-shadow: 5px 6px 0 rgba(23, 26, 22, 0.07);
+  }
+  .note--alt {
+    transform: rotate(0.9deg);
+  }
+  .note__tape {
+    position: absolute;
+    width: 4.5rem;
+    height: 1.5rem;
+    background: rgba(91, 58, 30, 0.18);
+    top: -0.75rem;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+  }
+  blockquote {
+    margin: 0 0 var(--space-s);
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--space-s);
+  }
+  .note__sign {
+    font-family: var(--font-script);
+    font-size: var(--step-1);
+    font-weight: 600;
+    color: var(--cab);
+  }
+  .note__meta {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  .note__meta [aria-hidden] {
+    color: #8a5a00; /* 4.5:1 on the paper background */
+    margin-right: 0.35em;
+    letter-spacing: 0.05em;
+  }
+</style>
