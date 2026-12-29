@@ -50,7 +50,7 @@ const site = Astro.site!.href.replace(/\/$/, '');
             )}
             <div>
               <h2 class="row__title">
-                <a href={`/services/${s.id}/`} set:html={capsHtml(s.data.title)} />
+                <a href={`/services/${s.id}/`} set:html={capsHtml(s.data.shortTitle)} />
               </h2>
               <p>{s.data.summary}</p>
             </div>

@@ -72,8 +72,8 @@ export function requestEmail(data, { to, from }) {
     from,
     to: [to],
     ...(email && { reply_to: email }),
-    subject: `New estimate request: ${name}${town ? ` (${town})` : ''}`,
-    html: wrap(`<h1 style="font-weight:400;font-size:26px;margin:0 0 16px">New estimate request</h1>
+    subject: `New consultation request: ${name}${town ? ` (${town})` : ''}`,
+    html: wrap(`<h1 style="font-weight:400;font-size:26px;margin:0 0 16px">New consultation request</h1>
 <table style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:15px">${fields.map(([k, v]) => row(k, html(k, v))).join('')}</table>
 <p style="margin:20px 0 6px;font-family:Arial,sans-serif;font-size:13px;color:#6b6257;text-transform:uppercase;letter-spacing:.08em">What they need done</p>
 <p style="margin:0;white-space:pre-wrap">${message ? esc(message) : '<span style="color:#8a7f70">Nothing</span>'}</p>`),
@@ -91,12 +91,12 @@ export function confirmationEmail(data, { replyTo, from, phone }) {
     from,
     to: [email],
     reply_to: replyTo,
-    subject: 'We got your estimate request – Stansky Construction',
+    subject: 'We got your consultation request – Stansky Construction',
     html: wrap(`<h1 style="font-weight:400;font-size:26px;margin:0 0 16px">Thanks, ${esc(first)}.</h1>
-<p>We got your estimate request. Jack will call you to set up a time to see your home.</p>
+<p>We got your consultation request. Jack will call you to set up a time to see your home.</p>
 <p>If anything changes or it's urgent, call or text ${telLink(phone)}, or just reply to this email.</p>
 <p style="margin-top:24px">– Jack Stansky, Stansky Construction</p>`),
-    text: `Thanks, ${first}.\n\nWe got your estimate request. Jack will call you to set up a time to see your home.\n\nIf anything changes or it's urgent, call or text ${phone}, or just reply to this email.\n\n– Jack Stansky, Stansky Construction`,
+    text: `Thanks, ${first}.\n\nWe got your consultation request. Jack will call you to set up a time to see your home.\n\nIf anything changes or it's urgent, call or text ${phone}, or just reply to this email.\n\n– Jack Stansky, Stansky Construction`,
   };
 }
 

@@ -1,6 +1,8 @@
 import {defineArrayMember, defineType} from 'sanity'
 
-// Rich text kept deliberately small: paragraphs, one heading level, lists, bold/italic, links.
+// Rich text kept deliberately small: paragraphs, one heading level, lists, bold/italic, links,
+// and photos between paragraphs to break up long sections. Photos always span the text column,
+// so every page keeps the same layout whatever Jack adds.
 export const body = defineType({
   name: 'body',
   title: 'Text',
@@ -31,5 +33,6 @@ export const body = defineType({
         ],
       },
     }),
+    defineArrayMember({type: 'photo', title: 'Photo'}),
   ],
 })

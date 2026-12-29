@@ -19,7 +19,7 @@ describe('estimate request email', () => {
     const email = requestEmail(data, opts);
     expect(email.to).toEqual(['jack@example.com']);
     expect(email.reply_to).toBe('pat@example.com');
-    expect(email.subject).toBe('New estimate request: Pat Doe (Clemmons)');
+    expect(email.subject).toBe('New consultation request: Pat Doe (Clemmons)');
     expect(email.text).toContain('Came from: facebook / paid, campaign: Kitchens Fall');
     expect(email.text).toContain('Photos: 2 attached');
     expect(email.html).toContain('New cabinets &lt;and&gt; counters');

@@ -14,8 +14,8 @@ const site = Astro.site!.href.replace(/\/$/, '');
 ---
 
 <Base
-  title="Request an Estimate | Stansky Construction, Winston-Salem"
-  description="Request a written estimate from Stansky Construction for remodeling, decks and porches or structural repair in Winston-Salem and nearby towns."
+  title="Schedule a Project Consultation | Stansky Construction, Winston-Salem"
+  description="Schedule a project consultation with Stansky Construction for remodeling, decks and porches or structural repair in Winston-Salem and nearby towns."
   schema={[
     breadcrumbSchema([
       { name: 'Home', url: `${site}/` },
@@ -26,7 +26,7 @@ const site = Astro.site!.href.replace(/\/$/, '');
   <div class="wrap section grid">
     <div>
       <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Contact', href: '/contact/' }]} />
-      <h1>Request an estimate</h1>
+      <h1>Schedule a project consultation</h1>
       <p class="lede">
         Leave your name and number and Jack will call you to set up a time to see your home.
       </p>
@@ -96,7 +96,10 @@ const site = Astro.site!.href.replace(/\/$/, '');
         <input id="bot-field" name="bot-field" type="text" tabindex="-1" autocomplete="off" />
       </div>
 
-      <button class="button" type="submit">Send request</button>
+      <button class="button" type="submit" aria-describedby="privacy-note">Send request</button>
+      <p class="hint form__privacy" id="privacy-note">
+        Jack only uses what you send to reply about your project. See our <a href="/privacy/">privacy policy</a>.
+      </p>
     </form>
     <script>
       import { enhancePhotoField } from '../lib/photos';
@@ -176,6 +179,9 @@ const site = Astro.site!.href.replace(/\/$/, '');
     margin: 0.35rem 0 0;
     font-size: var(--step--1);
     color: var(--ink-soft);
+  }
+  .form__privacy {
+    margin-top: var(--space-s);
   }
   input[type='file'] {
     min-height: 0;

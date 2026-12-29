@@ -50,10 +50,46 @@ export function toPhoto(p: SanityPhoto | null | undefined): Photo | undefined {
   return { src, width, height, alt: p.alt, position };
 }
 
+const escAttr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+type BodyPhoto = {
+  asset?: { _ref?: string };
+  crop?: { top: number; bottom: number; left: number; right: number };
+  hotspot?: { x: number; y: number };
+  alt?: string;
+};
+
+/**
+ * A photo placed between paragraphs of page text. Served straight from Sanity's image CDN
+ * (this HTML is written before Astro's image pipeline runs) in the best format the browser
+ * takes, at a few widths so phones don't download desktop-sized files. The size comes from
+ * the asset id ("image-<hash>-2000x1500-jpg"), so the page doesn't jump as it loads.
+ */
+export function bodyPhotoHtml(value: BodyPhoto) {
+  const ref = value.asset?._ref ?? '';
+  const size = ref.match(/-(\d+)x(\d+)-/);
+  if (!size) return '';
+  const c = value.crop ?? { top: 0, bottom: 0, left: 0, right: 0 };
+  const width = Math.round(Number(size[1]) * (1 - c.left - c.right));
+  const height = Math.round(Number(size[2]) * (1 - c.top - c.bottom));
+  const url = (w: number) =>
+    builder.image({ asset: { _ref: ref }, crop: value.crop, hotspot: value.hotspot }).width(w).fit('max').auto('format').quality(80).url();
+  const widths = [480, 800, 1200, 1600].filter((w) => w < width).concat(Math.min(width, 2000));
+  const largest = widths[widths.length - 1];
+  return `<figure class="body-photo"><img src="${escAttr(url(Math.min(1200, largest)))}" srcset="${widths
+    .map((w) => `${escAttr(url(w))} ${w}w`)
+    .join(', ')}" sizes="(min-width: 48rem) 40rem, 100vw" width="${largest}" height="${Math.round((largest * height) / width)}" alt="${escAttr(
+    value.alt ?? '',
+  )}" loading="lazy" decoding="async"></figure>`;
+}
+
 export const portableTextToHtml = (body: unknown) =>
   body
     ? toHTML(body as any, {
         components: {
+          types: {
+            photo: ({ value }) => bodyPhotoHtml(value),
+          },
           marks: {
             link: ({ children, value }) => {
               const href = String(value?.href ?? '');

@@ -12,6 +12,7 @@ export const business = defineType({
     {name: 'contact', title: 'Contact', default: true},
     {name: 'trust', title: 'License & insurance'},
     {name: 'profiles', title: 'Online profiles'},
+    {name: 'about', title: 'About page'},
   ],
   fields: [
     defineField({name: 'name', title: 'Business name', type: 'string', group: 'contact', validation: (r) => r.required()}),
@@ -64,6 +65,14 @@ export const business = defineType({
     defineField({name: 'google', title: 'Google Business Profile URL', type: 'url', group: 'profiles'}),
     defineField({name: 'angi', title: 'Angi profile URL', type: 'url', group: 'profiles'}),
     defineField({name: 'homeAdvisor', title: 'HomeAdvisor profile URL', type: 'url', group: 'profiles'}),
+    defineField({
+      name: 'ownerPhoto',
+      title: 'Photo of you',
+      description:
+        'Shown beside your bio on the About page. A clear, well-lit photo; taller than wide fits best. Until one is added, the truck logo shows there.',
+      type: 'photo',
+      group: 'about',
+    }),
   ],
   preview: {prepare: () => ({title: 'Business info'})},
 })

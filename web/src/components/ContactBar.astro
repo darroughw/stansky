@@ -1,5 +1,5 @@
 ---
-// Phones only: call, text and estimate buttons that stay within thumb reach on every page,
+// Phones only: call, text and consultation buttons that stay within thumb reach on every page,
 // so a visitor reading a service or project page never has to scroll to the bottom
 // (or back to the top) to get in touch. Text is there for people who'd rather not make a
 // cold call to a contractor. Left off the contact pages, where the form is.
@@ -19,7 +19,7 @@ import { business, telHref, smsHref } from '../data/business';
       </>
     )
   }
-  <a class="button contact-bar__estimate" href="/contact/">Get an estimate</a>
+  <a class="button contact-bar__estimate" href="/contact/">Consultation</a>
 </nav>
 
 <style>
@@ -45,11 +45,11 @@ import { business, telHref, smsHref } from '../data/business';
     }
     .contact-bar__call,
     .contact-bar__text {
-      flex: 1;
+      flex: 1 1 4.5rem;
       background: #fff;
     }
     .contact-bar__estimate {
-      flex: 2;
+      flex: 2 1 auto;
     }
   }
   @media print {

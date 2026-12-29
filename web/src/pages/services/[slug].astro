@@ -62,7 +62,7 @@ if (confirmed.length) schema.push(faqSchema(confirmed.map((f) => f.data)));
         <div>
           <h1 set:html={capsHtml(d.title)} />
           <p class="intro__summary">{d.summary}</p>
-          <p class="intro__action"><a class="button" href="/contact/">Request an estimate</a></p>
+          <p class="intro__action"><a class="button" href="/contact/">Schedule a project consultation</a></p>
           {
             trade ? (
               <p class="intro__trade">{business.name} is a {trade} serving {serviceAreaText}, {business.region}.</p>

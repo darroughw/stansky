@@ -205,6 +205,17 @@ a:hover {
 .prose li + li {
   margin-top: 0.3em;
 }
+/* Photos Jack places between paragraphs (src/lib/sanity.ts): always the width of the text. */
+.prose .body-photo {
+  max-width: var(--measure);
+  margin: var(--space-l) 0;
+}
+.prose .body-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

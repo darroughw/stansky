@@ -27,7 +27,7 @@ export const getStaticPaths = (async () => {
     services: { eyebrow: `Services · ${where}`, title: 'Our services', photo: deck },
     portfolio: { eyebrow: `Our work · ${where}`, title: 'Real projects, real photos', photo: porch },
     about: { eyebrow: business.name, title: `Meet ${business.owner.split(' ')[0]}`, photo: porch },
-    contact: { eyebrow: business.name, title: 'Request an estimate' },
+    contact: { eyebrow: business.name, title: 'Schedule a project consultation' },
     faq: { eyebrow: `${business.name} · ${where}`, title: 'Questions & answers' },
   };
   for (const s of services) {
